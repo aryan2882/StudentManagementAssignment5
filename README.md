@@ -1,59 +1,13 @@
 # StudentManagementAssignment5
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+Home Screen
+<img width="1917" height="1028" alt="Screenshot 2025-12-11 200443" src="https://github.com/user-attachments/assets/739e8cb6-2020-44f4-9294-b6ddf93eab41" />
 
-## Development server
+Add-Student Screen
+<img width="1919" height="1079" alt="Screenshot 2025-12-11 200455" src="https://github.com/user-attachments/assets/e9e02cca-f79c-47b0-8beb-561bb11d2d09" />
 
-To start a local development server, run:
+Adding Details
+<img width="1919" height="1034" alt="Screenshot 2025-12-11 200520" src="https://github.com/user-attachments/assets/66b66a90-302a-4525-9f26-49296098cd0f" />
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Student added successfully!
+<img width="1917" height="1072" alt="Screenshot 2025-12-11 200530" src="https://github.com/user-attachments/assets/719e9681-4712-45a0-a694-1a1806fb3cb4" />
