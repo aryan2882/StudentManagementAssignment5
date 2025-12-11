@@ -1,0 +1,122 @@
+<div class="add-student-container">
+  <div class="header">
+    <h2>Add New Student</h2>
+    <p>Fill in the details to register a new student</p>
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Name Field -->
+      <div class="form-group">
+        <label class="form-label">
+          Name <span class="required">*</span>
+        </label>
+        <input 
+          type="text" 
+          formControlName="name" 
+          class="form-control"
+          [class.error]="name?.invalid && name?.touched"
+          placeholder="Enter student name (min 5 characters)">
+        <div class="error-message" *ngIf="name?.invalid && name?.touched">
+          <span *ngIf="name?.errors?.['required']">Name is required</span>
+          <span *ngIf="name?.errors?.['minlength']">Name must be at least 5 characters long</span>
+        </div>
+      </div>
+
+      <!-- Class Field -->
+      <div class="form-group">
+        <label class="form-label">
+          Class <span class="required">*</span>
+        </label>
+        <select 
+          formControlName="class" 
+          class="form-control"
+          [class.error]="class?.invalid && class?.touched">
+          <option value="">Select a class</option>
+          <option *ngFor="let cls of classes" [value]="cls">{{ cls }}</option>
+        </select>
+        <div class="error-message" *ngIf="class?.invalid && class?.touched">
+          Class is required
+        </div>
+        
+        <!-- Class-specific message using *ngIf -->
+        <div 
+          class="info-message" 
+          *ngIf="class?.value"
+          [ngClass]="{
+            'warning': getClassMessageType() === 'warning',
+            'info': getClassMessageType() === 'info',
+            'success': getClassMessageType() === 'success'
+          }">
+          {{ getClassMessage() }}
+        </div>
+      </div>
+
+      <!-- Gender Field -->
+      <div class="form-group">
+        <label class="form-label">
+          Gender <span class="required">*</span>
+        </label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input 
+              type="radio" 
+              formControlName="gender" 
+              value="Male">
+            <span>Male</span>
+          </label>
+          <label class="radio-label">
+            <input 
+              type="radio" 
+              formControlName="gender" 
+              value="Female">
+            <span>Female</span>
+          </label>
+        </div>
+        <div class="error-message" *ngIf="gender?.invalid && gender?.touched">
+          Gender is required
+        </div>
+      </div>
+
+      <!-- Has Hobby Checkbox -->
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input 
+            type="checkbox" 
+            formControlName="hasHobby">
+          <span>I have a hobby</span>
+        </label>
+      </div>
+
+      <!-- Hobby Field (Conditional with *ngIf) -->
+      <div class="form-group" *ngIf="hasHobby?.value">
+        <label class="form-label">Hobby</label>
+        <input 
+          type="text" 
+          formControlName="hobby" 
+          class="form-control"
+          placeholder="Enter your hobby">
+      </div>
+
+      <!-- Favorite Subject -->
+      <div class="form-group">
+        <label class="form-label">Favorite Subject</label>
+        <select formControlName="favoriteSubject" class="form-control">
+          <option value="">Select a subject (optional)</option>
+          <option *ngFor="let subject of subjects" [value]="subject">{{ subject }}</option>
+        </select>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          Save Student
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

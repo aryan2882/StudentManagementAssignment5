@@ -1,0 +1,35 @@
+<div class="home-container">
+  <div class="header">
+    <h2>All Students</h2>
+    <p>View all registered students in the system</p>
+  </div>
+
+  <div class="students-grid">
+    <div class="student-card" *ngFor="let student of students">
+      <div class="card-header">
+        <h3>{{ student.name }}</h3>
+        <span class="student-icon">🎓</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row">
+          <span class="label">Class:</span>
+          <span class="badge class-badge">{{ student.class }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Gender:</span>
+          <span class="value">{{ student.gender }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Hobby:</span>
+          <span class="value hobby-value" [class.no-hobby]="!student.hasHobby">
+            {{ student.hobby | noHobby: student.hasHobby }}
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="label">Favorite Subject:</span>
+          <span class="badge subject-badge">{{ student.favoriteSubject }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
